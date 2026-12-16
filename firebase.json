@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "sayon-seyal-website",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "CNAME",
+      "**/.*",
+      "**/node_modules/**",
+      "**/*.log",
+      "**/*.md",
+      "**/*.zip",
+      "**/*.ps1",
+      "**/*.cmd"
+    ]
+  }
+}
