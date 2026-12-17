@@ -25,3 +25,24 @@ function render(){const h=hero.getBoundingClientRect(),s=story.getBoundingClient
  top.style.transform=motion.matches?'none':'rotate('+((1-overhead)*6)+'deg) scale('+(1+.12*beat(.86,.95)-.12*beat(.95,1))+')';
 }
 let queued=false;function frame(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;render()})}addEventListener('scroll',frame,{passive:true});addEventListener('resize',frame);motion.addEventListener('change',frame);render();
+
+// The two overlays are transparent until the reader enters the field story.
+// The static product image below still works without JavaScript.
+function loadStoryViews() {
+  for (const image of story.querySelectorAll('img[data-src]')) {
+    image.loading = 'eager';
+    image.src = image.dataset.src;
+    image.removeAttribute('data-src');
+  }
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      loadStoryViews();
+      observer.disconnect();
+    }
+  }, {rootMargin:'0px'});
+  observer.observe(story);
+} else {
+  loadStoryViews();
+}
